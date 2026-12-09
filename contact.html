@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ — ADREE</title>
+<meta name="description" content="ADREEへのお問い合わせ。事業提携・サービスに関するご相談はこちらから。">
+<link rel="icon" href="https://ryouma139.github.io/HomeBase_site/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdf4f6; --paper:#fffafb; --ink:#1c2148; --muted:#55526b; --line:#efd3db;
+    --accent:#c8385e; --sakura:#f4a9bf; --red:#d0102b;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --site:"https://ryouma139.github.io/HomeBase_site/";
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{width:min(1160px,100% - 48px);margin:auto}
+
+  /* background */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .bg::before{content:"";position:absolute;inset:0;background:url("https://ryouma139.github.io/HomeBase_site/images/adree-key.jpg") center/cover no-repeat;opacity:.28;filter:blur(2px);transform:scale(1.04)}
+  .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 75% 45%,rgba(251,221,230,.75),transparent 70%),linear-gradient(180deg,rgba(253,244,246,.55),rgba(253,244,246,.92))}
+
+  /* header */
+  .header{position:sticky;top:0;z-index:50;background:rgba(253,243,245,.8);backdrop-filter:blur(12px)}
+  .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:12px;font:500 28px/1.2 var(--serif);letter-spacing:.13em}
+  .logo small{display:block;font:9px Arial,sans-serif;letter-spacing:.28em;color:var(--muted)}
+  .logo-icon{width:46px;height:46px;border-radius:50%;box-shadow:0 4px 14px rgba(200,56,94,.2);transition:transform .6s var(--ease)}
+  .logo:hover .logo-icon{transform:rotate(-12deg) scale(1.06)}
+  .nav{display:flex;align-items:center;gap:30px;font-size:11px;letter-spacing:.13em}
+  .nav a{font-weight:500;position:relative;padding:4px 0}
+  .nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+  .nav a:hover,.nav a.active{color:var(--accent)}
+  .nav a:hover::after,.nav a.active::after{transform:scaleX(1);transform-origin:left}
+
+  /* buttons */
+  .eyebrow{font:700 11px Arial,sans-serif;letter-spacing:.25em;color:var(--accent);text-transform:uppercase}
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border:1px solid var(--ink);font:500 12px var(--sans);letter-spacing:.12em;color:var(--ink);background:transparent;cursor:pointer;transition:color .4s var(--ease),border-color .4s;isolation:isolate}
+  .btn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+  .btn.dark{background:var(--ink);color:#fff}
+  .btn:hover{color:#fff;border-color:var(--accent)}
+  .btn:hover::before{transform:none}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn .arrow{transition:transform .3s var(--ease)}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* main */
+  main{flex:1}
+  .contact{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:start;padding:96px 0 110px}
+  .intro{position:sticky;top:130px}
+  .intro h1{font:400 clamp(50px,6.2vw,88px)/1.02 var(--serif);letter-spacing:-.02em;margin:22px 0 22px}
+  .intro h1 em{color:var(--accent);font-style:italic}
+  .intro .jp{font-size:19px;font-weight:500;letter-spacing:.08em;margin:0 0 12px}
+  .lead{font-size:14px;color:var(--muted);line-height:2.2;max-width:440px;margin:0}
+
+  .info{list-style:none;padding:0;margin:52px 0 0;display:grid;gap:4px;max-width:420px}
+  .info a{display:flex;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);transition:color .3s,padding .4s var(--ease)}
+  .info li:first-child a{border-top:1px solid var(--line)}
+  .info a:hover{color:var(--accent);padding-left:12px}
+  .info .ic{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);color:var(--accent)}
+  .info .ic svg{width:17px;height:17px}
+  .info .label{display:block;font:700 9px Arial,sans-serif;letter-spacing:.22em;color:var(--muted)}
+  .info .val{font-size:14px;font-weight:500;letter-spacing:.03em}
+  .info .go{margin-left:auto;font-size:13px;color:var(--muted)}
+
+  /* form card */
+  .card{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,247,249,.62));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 60px rgba(176,70,106,.15);padding:48px 46px 44px}
+  .card::before{content:"";position:absolute;top:0;left:46px;width:56px;height:2px;background:var(--accent)}
+  .card h2{font:500 30px var(--serif);letter-spacing:.04em;margin:0 0 6px}
+  .card .sub{font-size:12px;color:var(--muted);margin:0 0 30px}
+  .field{margin-bottom:22px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  label.lb{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.06em;margin-bottom:8px}
+  .req,.opt{font:700 9px Arial,sans-serif;letter-spacing:.12em;padding:2px 7px}
+  .req{background:var(--accent);color:#fff}
+  .opt{border:1px solid var(--line);color:var(--muted)}
+  input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:400 14px var(--sans);color:var(--ink);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:0;padding:13px 15px;transition:border-color .3s,box-shadow .3s,background .3s;appearance:none}
+  textarea{min-height:150px;resize:vertical;line-height:1.8}
+  input::placeholder,textarea::placeholder{color:#b3a9b5}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(200,56,94,.12)}
+  .field.invalid input,.field.invalid textarea{border-color:var(--red)}
+  .err{display:none;font-size:11px;color:var(--red);margin-top:6px}
+  .field.invalid .err{display:block}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips label{font-size:12px;letter-spacing:.05em;padding:8px 16px;border:1px solid var(--line);background:rgba(255,255,255,.7);cursor:pointer;transition:all .3s var(--ease)}
+  .chips label:hover{border-color:var(--sakura)}
+  .chips input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chips input:focus-visible+label{box-shadow:0 0 0 3px rgba(200,56,94,.25)}
+
+  .agree{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--muted);margin:6px 0 28px;cursor:pointer}
+  .agree input{accent-color:var(--accent);width:16px;height:16px;margin-top:3px;flex:none}
+  .actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .note{font-size:11px;color:var(--muted)}
+
+  /* done state */
+  .done{display:none;text-align:center;padding:40px 0 20px}
+  .done .mark{width:68px;height:68px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fff0f4 0,#f2a7bd 45%,#b8496d 100%);color:#fff;box-shadow:0 14px 30px rgba(184,73,109,.35)}
+  .done h2{margin-bottom:10px}
+  .done p{font-size:13px;color:var(--muted);margin:0 0 28px}
+  .card.sent form{display:none}
+  .card.sent .done{display:block;animation:in .8s var(--ease)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(28px);animation:in 1s var(--ease) forwards;animation-delay:var(--d,0s)}
+  @keyframes in{to{opacity:1;transform:none}}
+
+  /* footer */
+  .footer{border-top:1px solid var(--line);padding:27px 0;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;gap:12px}
+  .footer-brand{display:flex;align-items:center;gap:12px}
+  .footer-brand .logo-icon{width:40px;height:40px}
+  .footer strong{font:600 21px var(--serif);letter-spacing:.13em;color:var(--ink)}
+
+  @media (max-width:900px){
+    .contact{grid-template-columns:1fr;gap:48px;padding:64px 0 80px}
+    .intro{position:static}
+    .info{margin-top:36px}
+  }
+  @media (max-width:640px){
+    .topbar{height:68px}
+    .logo{font-size:22px}
+    .logo-icon{width:36px;height:36px}
+    .nav a:not(.home){display:none}
+    .card{padding:38px 22px 30px}
+    .card::before{left:22px}
+    .row{grid-template-columns:1fr;gap:0}
+    .actions .btn{width:100%}
+    .footer{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="wrap topbar">
+    <a class="logo" href="https://ryouma139.github.io/HomeBase_site/">
+      <img class="logo-icon" src="https://ryouma139.github.io/HomeBase_site/images/logo-icon.png" alt="">
+      <span>ADREE<small>IDEAS INTO VALUE</small></span>
+    </a>
+    <nav class="nav" aria-label="メイン">
+      <a href="https://ryouma139.github.io/HomeBase_site/#about">ABOUT</a>
+      <a href="https://ryouma139.github.io/HomeBase_site/#business">BUSINESS</a>
+      <a href="https://ryouma139.github.io/HomeBase_site/#projects">PROJECTS</a>
+      <a href="https://ryouma139.github.io/HomeBase_site/#vision">VISION</a>
+      <a class="home active" href="#form" aria-current="page">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap contact">
+    <div class="intro">
+      <div class="eyebrow rv" style="--d:.05s">Contact</div>
+      <h1 class="rv" style="--d:.15s">Talk to<br><em>our team.</em></h1>
+      <p class="jp rv" style="--d:.25s">アイデアを、一緒に価値へ。</p>
+      <p class="lead rv" style="--d:.32s">事業提携・サービスに関するご相談、取材のご依頼など、お気軽にお問い合わせください。内容を確認のうえ、担当よりご連絡いたします。</p>
+
+      <ul class="info rv" style="--d:.42s">
+        <li>
+          <a href="mailto:tryoma0227@outlook.com">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></span>
+            <span><span class="label">MAIL</span><span class="val">tryoma0227@outlook.com</span></span>
+            <span class="go">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/adree_company/" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
+            <span><span class="label">INSTAGRAM</span><span class="val">@adree_company</span></span>
+            <span class="go">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card rv" id="form" style="--d:.3s">
+      <form id="contactForm" novalidate>
+        <h2>Send a message</h2>
+        <p class="sub">以下のフォームに必要事項をご入力ください。</p>
+
+        <div class="field">
+          <label class="lb">お問い合わせ種別</label>
+          <div class="chips" role="radiogroup">
+            <input type="radio" name="type" id="t1" value="事業提携" checked><label for="t1">事業提携</label>
+            <input type="radio" name="type" id="t2" value="サービスについて"><label for="t2">サービスについて</label>
+            <input type="radio" name="type" id="t3" value="取材・メディア"><label for="t3">取材・メディア</label>
+            <input type="radio" name="type" id="t4" value="その他"><label for="t4">その他</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="lb" for="name">お名前 <span class="req">必須</span></label>
+            <input type="text" id="name" name="name" placeholder="山田 太郎" autocomplete="name" required>
+            <div class="err">お名前を入力してください。</div>
+          </div>
+          <div class="field">
+            <label class="lb" for="company">会社名・団体名 <span class="opt">任意</span></label>
+            <input type="text" id="company" name="company" placeholder="株式会社〇〇" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="lb" for="email">メールアドレス <span class="req">必須</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <div class="err">正しいメールアドレスを入力してください。</div>
+          </div>
+          <div class="field">
+            <label class="lb" for="tel">電話番号 <span class="opt">任意</span></label>
+            <input type="tel" id="tel" name="tel" placeholder="090-0000-0000" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lb" for="message">お問い合わせ内容 <span class="req">必須</span></label>
+          <textarea id="message" name="message" placeholder="ご相談内容をご記入ください。" required></textarea>
+          <div class="err">お問い合わせ内容を入力してください。</div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label class="agree"><input type="checkbox" id="agree" required> 入力内容は、お問い合わせへの対応のみに利用することに同意します。</label>
+          <div class="err" style="margin:-20px 0 22px">同意にチェックしてください。</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn dark" type="submit" id="submitBtn">送信する <span class="arrow">→</span></button>
+          <span class="note"><span class="req" style="margin-right:6px">必須</span>は入力必須項目です</span>
+        </div>
+      </form>
+
+      <div class="done" role="status" aria-live="polite">
+        <div class="mark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h2>Thank you.</h2>
+        <p id="doneText">お問い合わせありがとうございました。<br>内容を確認のうえ、ご連絡いたします。</p>
+        <a class="btn" href="https://ryouma139.github.io/HomeBase_site/">トップへ戻る <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <div class="footer-brand">
+    <img class="logo-icon" src="https://ryouma139.github.io/HomeBase_site/images/logo-icon.png" alt="">
+    <div><strong>ADREE</strong><div>Ideas into Value.</div></div>
+  </div>
+  <a href="https://ryouma139.github.io/HomeBase_site/">BACK TO HOME ↑</a>
+  <div>© 2026 ADREE. All rights reserved.</div>
+</footer>
+
+<script>
+/*
+  送信先の設定
+  - FORM_ENDPOINT が空: 入力内容を差し込んだメール作成画面（mailto）を開きます。
+  - Formspree などのフォームサービスの URL を入れると、ページ内で送信が完了します。
+    例: const FORM_ENDPOINT = "https://formspree.io/f/xxxxxxx";
+*/
+const FORM_ENDPOINT = "";
+const MAIL_TO = "tryoma0227@outlook.com";
+
+const form = document.getElementById('contactForm');
+const card = form.closest('.card');
+const btn = document.getElementById('submitBtn');
+
+const rules = {
+  name: v => v.trim().length > 0,
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  message: v => v.trim().length > 0,
+  agree: (_, el) => el.checked,
+};
+
+function check(el){
+  const ok = rules[el.id](el.value, el);
+  el.closest('.field').classList.toggle('invalid', !ok);
+  return ok;
+}
+Object.keys(rules).forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => check(el));
+  el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) check(el); });
+});
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const results = Object.keys(rules).map(id => check(document.getElementById(id)));
+  if (results.includes(false)) {
+    form.querySelector('.invalid input, .invalid textarea')?.focus();
+    return;
+  }
+  const d = Object.fromEntries(new FormData(form));
+
+  if (FORM_ENDPOINT) {
+    btn.disabled = true; btn.firstChild.textContent = '送信中… ';
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+      if (!res.ok) throw new Error();
+      card.classList.add('sent');
+    } catch {
+      alert('送信に失敗しました。時間をおいて再度お試しいただくか、メールにてご連絡ください。');
+    } finally {
+      btn.disabled = false; btn.firstChild.textContent = '送信する ';
+    }
+    return;
+  }
+
+  const subject = `【お問い合わせ】${d.type}｜${d.name}様`;
+  const body = [
+    `お問い合わせ種別：${d.type}`,
+    `お名前：${d.name}`,
+    `会社名・団体名：${d.company || '-'}`,
+    `メールアドレス：${d.email}`,
+    `電話番号：${d.tel || '-'}`,
+    '',
+    '―― お問い合わせ内容 ――',
+    d.message,
+  ].join('\n');
+  location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  document.getElementById('doneText').innerHTML = 'メール作成画面を開きました。<br>内容をご確認のうえ、そのまま送信してください。';
+  card.classList.add('sent');
+});
+</script>
+</body>
+</html>
