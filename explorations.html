@@ -13,6 +13,9 @@
 <link rel="apple-touch-icon" href="images/logo-icon.png">
 <link rel="stylesheet" href="css/style.css">
 <style>
+  body:after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background:radial-gradient(circle at center,#fdf4f6 0%,#fbe0e8 100%);animation:veilOut .9s ease-out forwards}
+  @keyframes veilOut{to{opacity:0;visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){body:after{display:none}}
   .header{background:#fdf3f5d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .back-link{font-size:11px;letter-spacing:.13em;font-weight:500;display:inline-flex;gap:8px;align-items:center;transition:color .3s}
   .back-link:hover{color:var(--accent)}

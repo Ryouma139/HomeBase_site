@@ -133,6 +133,52 @@
     }
   }
 
+  /* ---------- Explorations: 桜吹雪のあとに紹介ページへ ---------- */
+  document.querySelectorAll('.project-link').forEach(link => {
+    link.addEventListener('click', e => {
+      if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      if (body.classList.contains('sakura-leaving')) return;
+      body.classList.add('sakura-leaving');
+
+      const rand = (min, max) => Math.random() * (max - min) + min;
+      const layer = document.createElement('div');
+      layer.className = 'sakura-burst';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+
+      const ox = e.clientX || window.innerWidth / 2;
+      const oy = e.clientY || window.innerHeight / 2;
+      const count = window.innerWidth < 760 ? 40 : 70;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('i');
+        const s = rand(10, 22);
+        p.style.width = `${s}px`;
+        p.style.height = `${s * 0.8}px`;
+        p.style.left = `${ox}px`;
+        p.style.top = `${oy}px`;
+        layer.appendChild(p);
+        const ang = rand(0, Math.PI * 2);
+        const dist = rand(120, Math.max(window.innerWidth, window.innerHeight) * 0.6);
+        const dx = Math.cos(ang) * dist;
+        const dy = Math.sin(ang) * dist * 0.7 - rand(40, 160);
+        const rot = rand(-540, 540);
+        p.animate([
+          { transform: 'translate(-50%,-50%) scale(.3) rotate(0deg)', opacity: 0 },
+          { transform: `translate(calc(-50% + ${dx * 0.6}px), calc(-50% + ${dy * 0.6}px)) scale(1) rotate(${rot * 0.4}deg)`, opacity: 1, offset: 0.25 },
+          { transform: `translate(calc(-50% + ${dx + rand(-60, 60)}px), calc(-50% + ${dy + rand(260, 520)}px)) scale(.9) rotate(${rot}deg)`, opacity: 0 }
+        ], { duration: rand(1300, 2000), delay: rand(0, 160), easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+      }
+
+      setTimeout(() => { window.location.href = link.href; }, 1150);
+    });
+  });
+  // 戻るボタンで戻ってきたときに状態をリセット
+  window.addEventListener('pageshow', () => {
+    body.classList.remove('sakura-leaving');
+    document.querySelectorAll('.sakura-burst').forEach(el => el.remove());
+  });
+
   if (reduce || !finePointer) return;
 
   /* ---------- Hero parallax ---------- */

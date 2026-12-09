@@ -387,3 +387,9 @@ body.loaded .hero-in-art{clip-path:inset(0 0 0 0)}
 .project-link i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
 .project:hover .project-link{color:var(--sakura)}
 .project:hover .project-link i{transform:translateX(4px)}
+
+/* ---------- Explorations: 桜吹雪トランジション ---------- */
+.sakura-burst{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+.sakura-burst:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,#fdf4f6 0%,#fbe0e8 100%);opacity:0;animation:sakuraVeil 1.15s ease-in forwards}
+.sakura-burst i{position:absolute;background:linear-gradient(135deg,#ffe4ec,#f3a3ba);border-radius:100% 0 100% 0;box-shadow:0 2px 6px #c8385e22;will-change:transform,opacity}
+@keyframes sakuraVeil{0%,45%{opacity:0}100%{opacity:1}}
