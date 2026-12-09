@@ -72,6 +72,8 @@
   .info .label{display:block;font:700 9px Arial,sans-serif;letter-spacing:.22em;color:var(--muted)}
   .info .val{font-size:14px;font-weight:500;letter-spacing:.03em}
   .info .go{margin-left:auto;font-size:13px;color:var(--muted)}
+  .info a.is-pending,.info a.is-pending:hover{cursor:default;color:var(--ink);padding-left:4px}
+  .info a.is-pending .val{color:var(--muted);letter-spacing:.12em}
 
   /* form card */
   .card{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,247,249,.62));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 60px rgba(176,70,106,.15);padding:48px 46px 44px}
@@ -170,10 +172,9 @@
 
       <ul class="info rv" style="--d:.42s">
         <li>
-          <a href="mailto:tryoma0227@outlook.com">
+          <a class="is-pending" aria-disabled="true">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></span>
-            <span><span class="label">MAIL</span><span class="val">tryoma0227@outlook.com</span></span>
-            <span class="go">↗</span>
+            <span><span class="label">MAIL</span><span class="val">準備中</span></span>
           </a>
         </li>
         <li>
