@@ -13,43 +13,106 @@
 <link rel="apple-touch-icon" href="images/logo-icon.png">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  body:after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background:radial-gradient(circle at center,#fdf4f6 0%,#fbe0e8 100%);animation:veilOut .9s ease-out forwards}
+  /* ---------- 夜桜：背景 ---------- */
+  body.night{background:#0b0e2a;color:#eef0ff}
+  body:after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background:radial-gradient(circle at center,#fdf4f6 0%,#fbe0e8 100%);animation:veilOut 1.1s ease-out forwards}
   @keyframes veilOut{to{opacity:0;visibility:hidden}}
-  @media (prefers-reduced-motion:reduce){body:after{display:none}}
-  .header{background:#fdf3f5d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-  .back-link{font-size:11px;letter-spacing:.13em;font-weight:500;display:inline-flex;gap:8px;align-items:center;transition:color .3s}
-  .back-link:hover{color:var(--accent)}
-  .ex-hero{padding:170px 0 60px}
-  .ex-hero h1{font:400 72px/1.05 var(--serif);margin:12px 0 18px;letter-spacing:-.02em}
-  .ex-hero p{font-size:14px;color:var(--muted);max-width:560px;margin:0}
-  .ex-index{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-  .ex-index a{font-size:12px;padding:8px 16px;border:1px solid var(--line);background:var(--paper);transition:border-color .3s,color .3s}
-  .ex-index a:hover{border-color:var(--accent);color:var(--accent)}
-  .ex-item{display:grid;grid-template-columns:300px 1fr;gap:56px;padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:80px}
-  .ex-item:target .ex-num{color:var(--accent)}
-  .ex-num{font:400 64px/1 var(--serif);color:#e7bccb;transition:color .4s}
-  .ex-meta small{display:block;font:10px Arial,sans-serif;letter-spacing:.14em;color:var(--accent);margin-top:18px}
-  .ex-meta h2{font-size:24px;font-weight:500;margin:10px 0 12px;line-height:1.5}
-  .ex-status{display:inline-block;font:10px Arial,sans-serif;letter-spacing:.16em;padding:4px 10px;border:1px solid var(--accent);color:var(--accent)}
-  .ex-body .ex-lead{font-size:15px;margin:0 0 28px}
-  .ex-features{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .ex-features li{background:#fbe7ec;padding:20px 22px}
-  .ex-features b{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
-  .ex-features span{font-size:12px;color:var(--muted)}
-  .ex-for{margin:24px 0 0;font-size:12px;color:var(--muted)}
-  .ex-for b{font:700 10px Arial,sans-serif;letter-spacing:.2em;color:var(--ink);margin-right:12px}
-  .ex-cta{padding:90px 0 110px;border-top:1px solid var(--line);text-align:center}
-  .ex-cta p{font-size:13px;color:var(--muted);margin:0 0 26px}
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+    radial-gradient(1.5px 1.5px at 8% 14%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 22% 32%,#ffffffcc 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 35% 8%,#ffffffb3 50%,transparent 51%),
+    radial-gradient(1px 1px at 48% 26%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 12%,#ffffffcc 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 38%,#ffffff99 50%,transparent 51%),
+    radial-gradient(1px 1px at 88% 22%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 94% 48%,#ffffffb3 50%,transparent 51%),
+    radial-gradient(1px 1px at 15% 56%,#ffffff99 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 41% 62%,#ffffff80 50%,transparent 51%),
+    radial-gradient(ellipse 90% 50% at 50% 110%,#4a2350cc 0%,transparent 70%),
+    linear-gradient(180deg,#060820 0%,#121842 55%,#251c48 100%)}
+  .moon{position:absolute;top:120px;right:8%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffdf6,#f7ecdb 60%,#eadac4);box-shadow:0 0 50px 14px #fff3e04d,0 0 200px 90px #f4a9bf1f}
+  .night-petals{position:absolute;inset:0;overflow:hidden}
+  .night-petals .petal i{opacity:.75;box-shadow:0 0 8px #f4a9bf66}
+
+  /* ---------- Header / footer（夜仕様） ---------- */
+  .header{background:#0b0e2acc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .night .topbar{border-color:#ffffff14}
+  .night .logo{color:#fff}.night .logo small{color:#b9b6d6}
+  .back-link{font-size:11px;letter-spacing:.13em;font-weight:500;display:inline-flex;gap:8px;align-items:center;color:#eef0ff;transition:color .3s}
+  .back-link:hover{color:var(--sakura)}
+  .night .footer{position:relative;z-index:1;border-color:#ffffff14;color:#b9b6d6}
+  .night .footer strong{color:#fff}
+  .night .to-top:hover{color:var(--sakura)}
+
+  /* ---------- 木 ---------- */
+  .grove{position:relative;z-index:1}
+  .tree{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}
+  .limb,.twig{fill:none;stroke:#3e2c42;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)}
+  .twig{transition-delay:.5s}
+  .branch.in .limb,.branch.in .twig{stroke-dashoffset:0}
+  .bloom{transform:scale(0);transform-origin:0 0;transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
+  .branch.in .bloom{transform:scale(1)}
+  .halo{opacity:0;transition:opacity 1.4s ease .6s}
+  .branch.in .halo{opacity:1}
+
+  /* ---------- Hero ---------- */
+  .ex-hero{position:relative;z-index:1;padding:170px 0 120px;text-align:center}
+  .ex-hero .eyebrow{color:var(--sakura)}
+  .ex-hero h1{font:400 84px/1.05 var(--serif);margin:12px 0 18px;letter-spacing:-.01em;color:#fff;text-shadow:0 0 40px #f4a9bf55}
+  .ex-hero p{font-size:14px;color:#c9c6e2;max-width:560px;margin:0 auto}
+  .ex-index{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+  .ex-index a{font-size:12px;padding:8px 18px;border:1px solid #ffffff26;border-radius:999px;background:#ffffff0a;color:#eef0ff;transition:border-color .3s,color .3s,background .3s}
+  .ex-index a:hover{border-color:var(--sakura);color:var(--sakura);background:#f4a9bf14}
+
+  /* ---------- 実（紹介パネル） ---------- */
+  .fruit{position:relative;z-index:1;width:min(480px,41%);padding:34px 32px 30px;border-radius:28px;
+    background:linear-gradient(160deg,#ffffff17,#ffffff06);border:1px solid #f4a9bf3d;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:inset 0 1px 0 #ffffff14,0 24px 60px #00000066,0 0 60px #f4a9bf1a;
+    scroll-margin-top:110px;opacity:0;transform:translateY(30px) scale(.96);
+    transition:opacity 1s cubic-bezier(.22,1,.36,1) .5s,transform 1s cubic-bezier(.22,1,.36,1) .5s,box-shadow .5s,border-color .5s}
+  .fruit.in{opacity:1;transform:none}
+  .fruit:hover,.fruit:target{border-color:#f4a9bf99;box-shadow:inset 0 1px 0 #ffffff1f,0 24px 60px #00000066,0 0 90px #f4a9bf40}
+  article.fruit:nth-of-type(odd){margin-right:auto}
+  article.fruit:nth-of-type(even){margin-left:auto}
+  .fruit+.fruit{margin-top:-170px}
+  .ex-num{font:400 52px/1 var(--serif);color:var(--sakura);text-shadow:0 0 24px #f4a9bf66}
+  .ex-meta small{display:block;font:10px Arial,sans-serif;letter-spacing:.14em;color:var(--sakura);margin-top:16px}
+  .ex-meta h2{font-size:23px;font-weight:500;margin:8px 0 12px;line-height:1.5;color:#fff}
+  .ex-status{display:inline-block;font:10px Arial,sans-serif;letter-spacing:.16em;padding:4px 12px;border:1px solid #f4a9bf99;border-radius:999px;color:var(--sakura)}
+  .ex-body{margin-top:22px}
+  .ex-body .ex-lead{font-size:14px;color:#e6e4f5;margin:0 0 22px}
+  .ex-features{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .ex-features li{background:#ffffff0b;border:1px solid #ffffff12;border-radius:16px;padding:16px 18px}
+  .ex-features b{display:block;font-size:13px;font-weight:500;margin-bottom:4px;color:#fff}
+  .ex-features span{font-size:12px;color:#b9b6d6;line-height:1.7;display:block}
+  .ex-for{margin:20px 0 0;font-size:12px;color:#b9b6d6}
+  .ex-for b{font:700 10px Arial,sans-serif;letter-spacing:.2em;color:var(--sakura);margin-right:12px}
+
+  /* ---------- CTA ---------- */
+  .ex-cta{position:relative;z-index:1;padding:140px 0 120px;text-align:center}
+  .ex-cta p{font-size:13px;color:#c9c6e2;margin:0 0 26px}
+  .ex-cta .btn.dark{background:#f4a9bf1f;border-color:#f4a9bf99;color:#fff}
+
   @media(max-width:760px){
-    .ex-hero{padding:130px 0 40px}
-    .ex-hero h1{font-size:48px}
-    .ex-item{grid-template-columns:1fr;gap:24px;padding:52px 0}
-    .ex-num{font-size:48px}
+    .moon{width:70px;height:70px;top:96px;right:6%}
+    .ex-hero{padding:130px 0 70px}
+    .ex-hero h1{font-size:52px}
+    .fruit,article.fruit:nth-of-type(odd),article.fruit:nth-of-type(even){width:auto;margin:0 0 48px 30px;padding:28px 22px 24px}
+    .fruit+.fruit{margin-top:0}
     .ex-features{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    body:after,.night-petals{display:none}
+    .fruit{opacity:1;transform:none;transition:none}
+    .limb,.twig{stroke-dashoffset:0;transition:none}
+    .bloom{transform:none;transition:none}.halo{opacity:1;transition:none}
   }
 </style>
 </head>
-<body>
+<body class="night">
+
+<div class="sky" aria-hidden="true"><div class="moon"></div><div class="night-petals" id="nightPetals"></div></div>
 
 <header class="header">
   <div class="wrap topbar">
@@ -58,7 +121,8 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap grove" id="grove">
+  <svg class="tree" id="tree" aria-hidden="true"></svg>
   <section class="ex-hero">
     <div class="eyebrow">03 — Projects</div>
     <h1>Explorations</h1>
@@ -72,7 +136,7 @@
     </nav>
   </section>
 
-  <article class="ex-item" id="cooking">
+  <article class="ex-item fruit" id="cooking">
     <div class="ex-meta">
       <div class="ex-num">01</div>
       <small>COMMUNITY / FOOD</small>
@@ -91,7 +155,7 @@
     </div>
   </article>
 
-  <article class="ex-item" id="satire">
+  <article class="ex-item fruit" id="satire">
     <div class="ex-meta">
       <div class="ex-num">02</div>
       <small>MEDIA / CREATIVE</small>
@@ -110,7 +174,7 @@
     </div>
   </article>
 
-  <article class="ex-item" id="prediction">
+  <article class="ex-item fruit" id="prediction">
     <div class="ex-meta">
       <div class="ex-num">03</div>
       <small>PREDICTION / MARKET</small>
@@ -129,7 +193,7 @@
     </div>
   </article>
 
-  <article class="ex-item" id="company">
+  <article class="ex-item fruit" id="company">
     <div class="ex-meta">
       <div class="ex-num">04</div>
       <small>BUSINESS / ANALYSIS</small>
@@ -148,7 +212,7 @@
     </div>
   </article>
 
-  <article class="ex-item" id="lifeplan">
+  <article class="ex-item fruit" id="lifeplan">
     <div class="ex-meta">
       <div class="ex-num">05</div>
       <small>FINANCE / LIFE PLAN</small>
@@ -178,5 +242,6 @@
   <a href="index.html" class="to-top">BACK TO HOME ←</a>
   <div>© 2026 ADREE. All rights reserved.</div>
 </footer>
+<script src="js/sakura-tree.js"></script>
 </body>
 </html>
