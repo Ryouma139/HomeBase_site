@@ -270,15 +270,9 @@
 </footer>
 
 <script>
-/*
-  送信先の設定
-  - FORM_ENDPOINT が空: 入力内容を差し込んだメール作成画面（mailto）を開きます。
-  - 自前の Contact API（contact-service/）をデプロイしたら、その URL を入れるとページ内で送信が完了し DB に保存されます。
-    例: const FORM_ENDPOINT = "https://contact-api.<あなたのサブドメイン>.workers.dev/v1/submit/home";
-*/
-const FORM_ENDPOINT = "";
+// 送信先: 自前の Contact API（contact-service/）。受信内容は DB に保存され、メールで通知されます。
+const FORM_ENDPOINT = "https://contact-api.tryoma0227.workers.dev/v1/submit/home";
 document.getElementById('startedAt').value = Date.now();
-const MAIL_TO = "tryoma0227@outlook.com";
 
 const form = document.getElementById('contactForm');
 const card = form.closest('.card');
@@ -309,37 +303,17 @@ form.addEventListener('submit', async e => {
     form.querySelector('.invalid input, .invalid textarea')?.focus();
     return;
   }
-  const d = Object.fromEntries(new FormData(form));
-
-  if (FORM_ENDPOINT) {
-    btn.disabled = true; btn.firstChild.textContent = '送信中… ';
-    try {
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
-      if (res.status === 429) throw new Error('短時間に送信が集中しています。しばらくしてから再度お試しください。');
-      if (!res.ok) throw new Error();
-      card.classList.add('sent');
-    } catch (err) {
-      alert(err.message || '送信に失敗しました。時間をおいて再度お試しいただくか、メールにてご連絡ください。');
-    } finally {
-      btn.disabled = false; btn.firstChild.textContent = '送信する ';
-    }
-    return;
+  btn.disabled = true; btn.firstChild.textContent = '送信中… ';
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+    if (res.status === 429) throw new Error('短時間に送信が集中しています。しばらくしてから再度お試しください。');
+    if (!res.ok) throw new Error();
+    card.classList.add('sent');
+  } catch (err) {
+    alert(err.message || '送信に失敗しました。通信環境をご確認のうえ、時間をおいて再度お試しください。');
+  } finally {
+    btn.disabled = false; btn.firstChild.textContent = '送信する ';
   }
-
-  const subject = `【お問い合わせ】${d.type}｜${d.name}様`;
-  const body = [
-    `お問い合わせ種別：${d.type}`,
-    `お名前：${d.name}`,
-    `会社名・団体名：${d.company || '-'}`,
-    `メールアドレス：${d.email}`,
-    `電話番号：${d.tel || '-'}`,
-    '',
-    '―― お問い合わせ内容 ――',
-    d.message,
-  ].join('\n');
-  location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById('doneText').innerHTML = 'メール作成画面を開きました。<br>内容をご確認のうえ、そのまま送信してください。';
-  card.classList.add('sent');
 });
 </script>
 </body>

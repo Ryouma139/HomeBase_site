@@ -11,7 +11,7 @@ fallthrough = false
 [[d1_databases]]
 binding = "DB"
 database_name = "contact-db"
-database_id = "REPLACE_WITH_DATABASE_ID"   # `npx wrangler d1 create contact-db` の結果を貼る
+database_id = "d4d79432-4757-4796-a46d-29c08e6bc769"   # `npx wrangler d1 create contact-db` の結果を貼る
 
 [vars]
 # 送信元アドレス。Resend で認証したドメインのアドレスにする
