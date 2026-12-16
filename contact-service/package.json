@@ -1,0 +1,14 @@
+{
+  "name": "contact-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute contact-db --local --file=schema.sql",
+    "db:init": "wrangler d1 execute contact-db --remote --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

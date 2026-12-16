@@ -238,6 +238,12 @@
           <div class="err" style="margin:-20px 0 22px">同意にチェックしてください。</div>
         </div>
 
+        <!-- bot 対策（人には見えない欄と表示時刻） -->
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="_t" id="startedAt">
+        </div>
+
         <div class="actions">
           <button class="btn dark" type="submit" id="submitBtn">送信する <span class="arrow">→</span></button>
           <span class="note"><span class="req" style="margin-right:6px">必須</span>は入力必須項目です</span>
@@ -267,10 +273,11 @@
 /*
   送信先の設定
   - FORM_ENDPOINT が空: 入力内容を差し込んだメール作成画面（mailto）を開きます。
-  - Formspree などのフォームサービスの URL を入れると、ページ内で送信が完了します。
-    例: const FORM_ENDPOINT = "https://formspree.io/f/xxxxxxx";
+  - 自前の Contact API（contact-service/）をデプロイしたら、その URL を入れるとページ内で送信が完了し DB に保存されます。
+    例: const FORM_ENDPOINT = "https://contact-api.<あなたのサブドメイン>.workers.dev/v1/submit/home";
 */
 const FORM_ENDPOINT = "";
+document.getElementById('startedAt').value = Date.now();
 const MAIL_TO = "tryoma0227@outlook.com";
 
 const form = document.getElementById('contactForm');
@@ -308,10 +315,11 @@ form.addEventListener('submit', async e => {
     btn.disabled = true; btn.firstChild.textContent = '送信中… ';
     try {
       const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+      if (res.status === 429) throw new Error('短時間に送信が集中しています。しばらくしてから再度お試しください。');
       if (!res.ok) throw new Error();
       card.classList.add('sent');
-    } catch {
-      alert('送信に失敗しました。時間をおいて再度お試しいただくか、メールにてご連絡ください。');
+    } catch (err) {
+      alert(err.message || '送信に失敗しました。時間をおいて再度お試しいただくか、メールにてご連絡ください。');
     } finally {
       btn.disabled = false; btn.firstChild.textContent = '送信する ';
     }
