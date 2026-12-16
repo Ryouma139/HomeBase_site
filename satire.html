@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e2a">
+<meta name="description" content="風刺の広場 — 社会問題と風刺作品を出典付きで探せる社会風刺メディア。機能と使い方の紹介。">
+<title>風刺の広場 — ADREE Explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/logo-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/sakura-transition.js"></script>
+<style>
+  /* ---------- 夜桜：背景（explorations.html と同じ） ---------- */
+  body.night{background:#0b0e2a;color:#eef0ff}
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+    radial-gradient(1.5px 1.5px at 8% 14%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 22% 32%,#ffffffcc 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 35% 8%,#ffffffb3 50%,transparent 51%),
+    radial-gradient(1px 1px at 48% 26%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 12%,#ffffffcc 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 38%,#ffffff99 50%,transparent 51%),
+    radial-gradient(1px 1px at 88% 22%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 94% 48%,#ffffffb3 50%,transparent 51%),
+    radial-gradient(1px 1px at 15% 56%,#ffffff99 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 41% 62%,#ffffff80 50%,transparent 51%),
+    radial-gradient(ellipse 90% 50% at 50% 110%,#4a2350cc 0%,transparent 70%),
+    linear-gradient(180deg,#060820 0%,#121842 55%,#251c48 100%)}
+  .moon{position:absolute;top:120px;right:8%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffdf6,#f7ecdb 60%,#eadac4);box-shadow:0 0 50px 14px #fff3e04d,0 0 200px 90px #f4a9bf1f}
+  .night-petals{position:absolute;inset:0;overflow:hidden}
+  .night-petals .petal i{opacity:.75;box-shadow:0 0 8px #f4a9bf66}
+
+  .header{background:#0b0e2acc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .night .topbar{border-color:#ffffff14}
+  .night .logo{color:#fff}.night .logo small{color:#b9b6d6}
+  .back-link{font-size:11px;letter-spacing:.13em;font-weight:500;display:inline-flex;gap:8px;align-items:center;color:#eef0ff;transition:color .3s}
+  .back-link:hover{color:var(--sakura)}
+  .night .footer{position:relative;z-index:1;border-color:#ffffff14;color:#b9b6d6}
+  .night .footer strong{color:#fff}
+  .night .to-top:hover{color:var(--sakura)}
+
+  main{position:relative;z-index:1}
+  .sa-sec,.sa-go{scroll-margin-top:70px}
+  .eyebrow{color:var(--sakura)}
+  .panel{border-radius:28px;background:linear-gradient(160deg,#ffffff17,#ffffff06);border:1px solid #f4a9bf3d;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 #ffffff14,0 24px 60px #00000066,0 0 60px #f4a9bf1a}
+
+  /* ---------- 出現アニメーション ---------- */
+  .rise{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+  .rise.in{opacity:1;transform:none}
+
+  /* ---------- Hero ---------- */
+  .sa-hero{padding:170px 0 70px;text-align:center}
+  .sa-status{display:inline-flex;align-items:center;gap:7px;font:10px Arial,sans-serif;letter-spacing:.16em;padding:4px 12px;border:1px solid #f4a9bf99;border-radius:999px;color:var(--sakura);background:#f4a9bf1f;margin-top:18px}
+  .sa-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sakura);animation:pulse 1.8s ease-out infinite}
+  .sa-hero h1{font:500 clamp(46px,6.4vw,78px)/1.15 "Noto Sans JP",sans-serif;margin:18px 0 10px;letter-spacing:.06em;color:#fff;text-shadow:0 0 40px #f4a9bf55}
+  .sa-hero .sub{font:italic 400 24px var(--serif);color:var(--sakura);letter-spacing:.04em;margin:0 0 22px}
+  .sa-hero p.lead{font-size:14px;color:#c9c6e2;max-width:600px;margin:0 auto}
+  .sa-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-size:11px;letter-spacing:.14em;border:1px solid #ffffff26;background:#ffffff0a;color:#eef0ff;transition:background .3s,border-color .3s,box-shadow .3s,color .3s}
+  .pill:hover{border-color:var(--sakura);color:var(--sakura)}
+  .pill.primary{border-color:#f4a9bf99;background:#f4a9bf26;color:#fff}
+  .pill.primary:hover{background:#f4a9bf45;border-color:var(--sakura);color:#fff;box-shadow:0 0 34px #f4a9bf55}
+
+  /* ---------- 画面イメージ ---------- */
+  .shot{max-width:980px;margin:30px auto 0;padding:14px;border-radius:24px}
+  .shot-bar{display:flex;gap:6px;align-items:center;padding:2px 6px 12px}
+  .shot-bar i{width:9px;height:9px;border-radius:50%;background:#ffffff2e}
+  .shot-bar span{margin-left:12px;font:11px Arial,sans-serif;color:#b9b6d6;letter-spacing:.04em}
+  .shot-frame{aspect-ratio:1280/760;overflow:hidden;border-radius:12px;background:#fff}
+  .shot-frame img{width:100%;height:auto;display:block}
+  .shot figcaption{font-size:11px;color:#9995bb;text-align:center;margin-top:12px}
+
+  /* ---------- セクション ---------- */
+  .sa-sec{padding:110px 0 0}
+  .sa-sec h2{font:400 46px/1.15 var(--serif);color:#fff;margin:10px 0 14px;letter-spacing:-.01em}
+  .sa-sec .intro{font-size:14px;color:#c9c6e2;max-width:640px;margin:0 0 34px}
+
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .principles .panel{padding:28px 26px}
+  .principles b{display:block;font-size:15px;font-weight:500;color:#fff;margin:10px 0 8px}
+  .principles span{font-size:12.5px;color:#b9b6d6;line-height:1.8;display:block}
+  .principles em{font:italic 400 30px/1 var(--serif);color:var(--sakura)}
+
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .feature{padding:30px 30px 26px}
+  .feature small{font:10px Arial,sans-serif;letter-spacing:.14em;color:var(--sakura)}
+  .feature h3{font-size:19px;font-weight:500;color:#fff;margin:8px 0 10px}
+  .feature p{font-size:13px;color:#d4d1ea;margin:0 0 14px;line-height:1.85}
+  .feature ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+  .feature li{font-size:12px;color:#b9b6d6;padding-left:16px;position:relative;line-height:1.7}
+  .feature li:before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:100% 0 100% 0;background:var(--sakura)}
+
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .role{padding:30px 26px}
+  .role .role-num{font:400 48px/1 var(--serif);color:var(--sakura);text-shadow:0 0 24px #f4a9bf66}
+  .role h3{font-size:17px;font-weight:500;color:#fff;margin:14px 0 4px}
+  .role .who{font:10px Arial,sans-serif;letter-spacing:.14em;color:#9995bb;margin-bottom:14px}
+  .role p{font-size:12.5px;color:#b9b6d6;margin:0;line-height:1.85}
+
+  /* ---------- 最後の案内 ---------- */
+  .sa-go{padding:130px 0 120px;text-align:center}
+  .sa-go .panel{max-width:720px;margin:0 auto;padding:56px 36px}
+  .sa-go h2{font:500 30px/1.5 "Noto Sans JP",sans-serif;color:#fff;margin:12px 0 10px}
+  .sa-go p{font-size:13px;color:#c9c6e2;margin:0}
+  .sa-go .note{font-size:11px;color:#9995bb;margin-top:16px}
+
+  @media(max-width:860px){
+    .principles,.roles,.features{grid-template-columns:1fr}
+  }
+  @media(max-width:760px){
+    .moon{width:70px;height:70px;top:96px;right:6%}
+    .sa-hero{padding:130px 0 50px}
+    .sa-sec{padding-top:80px}
+    .sa-sec h2{font-size:36px}
+    .feature,.role,.principles .panel{padding:24px 22px}
+    .sa-go h2{font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .night-petals{display:none}
+    .rise{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body class="night">
+
+<div class="sky" aria-hidden="true"><div class="moon"></div><div class="night-petals" id="nightPetals"></div></div>
+
+<header class="header">
+  <div class="wrap topbar">
+    <a class="logo" href="index.html"><img class="logo-icon" src="images/logo-icon.png" alt=""><span>ADREE<small>IDEAS INTO VALUE</small></span></a>
+    <a class="back-link" href="explorations.html#satire">← BACK TO EXPLORATIONS</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sa-hero">
+    <div class="eyebrow rise">02 — Explorations / Media</div>
+    <span class="sa-status rise">LIVE</span>
+    <h1 class="rise">風刺の広場</h1>
+    <p class="sub rise">Satire, with sources.</p>
+    <p class="lead rise">社会問題と、それを題材にした風刺作品を出典付きで探せる、データベース型の社会風刺メディアです。<br>「社会を見つめ、笑いで問いかける。」をテーマに、ユーモアをきっかけとして出来事の背景まで辿れる場所をつくりました。</p>
+    <div class="sa-actions rise">
+      <a class="pill" href="#features">機能を見る ↓</a>
+      <a class="pill primary" href="#visit">サイトへ進む →</a>
+    </div>
+  </section>
+
+  <figure class="shot panel rise">
+    <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>politicalist.tryoma0227.workers.dev</span></div>
+    <div class="shot-frame"><img src="images/satire-home.png" alt="風刺の広場のホーム画面。今週の特集、社会問題データベース、今日の議論テーマ、ニュースと関連作品が並ぶ" loading="lazy" width="1280" height="2171"></div>
+    <figcaption>ホーム画面のイメージ（デモデータで撮影。実際の掲載内容とは異なります）</figcaption>
+  </figure>
+
+  <section class="sa-sec" id="principles">
+    <div class="eyebrow rise">Principles</div>
+    <h2 class="rise">大切にしていること</h2>
+    <p class="intro rise">風刺は、強い言葉にもなり得る表現です。安心して見て、発表できる場所であるために、3つの約束を置いています。</p>
+    <div class="principles">
+      <div class="panel rise"><em>i.</em><b>風刺と誹謗の線引き</b><span>公人の公的な言動や政策は風刺の対象にします。私人や属性への攻撃は掲載しません。</span></div>
+      <div class="panel rise"><em>ii.</em><b>出典を必ず添える</b><span>作品は社会問題のページと結び付け、元になった報道や統計を明記します。</span></div>
+      <div class="panel rise"><em>iii.</em><b>AI生成の表示</b><span>生成AIを使った作品にはラベルを表示します。実在人物の写実的な合成は禁止です。</span></div>
+    </div>
+  </section>
+
+  <section class="sa-sec" id="features">
+    <div class="eyebrow rise">Features</div>
+    <h2 class="rise">できること</h2>
+    <p class="intro rise">社会問題と風刺作品の2つのデータベースを中心に、流れを掴む・意見を示す・作品を発表するための機能をそろえています。</p>
+    <div class="features">
+      <article class="feature panel rise">
+        <small>ISSUES</small>
+        <h3>社会問題データベース</h3>
+        <p>物価高、税、雇用、エネルギーなどの社会問題を、背景から論点まで1ページで整理。</p>
+        <ul>
+          <li>カテゴリ・並び替え・キーワードで検索</li>
+          <li>概要、主要データ、経緯、主な立場・意見を出典番号付きで掲載</li>
+          <li>30日間の注目度の推移と、関連する風刺作品</li>
+        </ul>
+      </article>
+      <article class="feature panel rise">
+        <small>WORKS</small>
+        <h3>風刺作品データベース</h3>
+        <p>社会問題に結び付いた風刺作品を、条件を組み合わせて探せます。</p>
+        <ul>
+          <li>作品の種類・カテゴリ・掲載時期で絞り込み</li>
+          <li>「出典ありのみ」「AI生成を除く」「編集部ピックアップ」の切り替え</li>
+          <li>絞り込みの条件は URL に残るので、そのまま共有できる</li>
+        </ul>
+      </article>
+      <article class="feature panel rise">
+        <small>RANKING / TRENDS</small>
+        <h3>ランキングとトレンド分析</h3>
+        <p>いま何が話題で、どの問題に関心が集まりつつあるのかを数字で掴めます。</p>
+        <ul>
+          <li>今週・今月・殿堂入りの作品ランキング</li>
+          <li>前週比で伸びている社会問題の上位</li>
+          <li>「急上昇・上昇・横ばい・下降」の傾向ラベル</li>
+        </ul>
+      </article>
+      <article class="feature panel rise">
+        <small>DEBATE</small>
+        <h3>議論テーマの投票</h3>
+        <p>3週間ごとに1つの議論テーマを設け、ログインした人が1人1票で投票します。</p>
+        <ul>
+          <li>締め切り後、過半数を得た結果を「市民の関心」として社会問題のページに表示</li>
+          <li>過去のテーマの結果もふり返れる</li>
+        </ul>
+      </article>
+      <article class="feature panel rise">
+        <small>NEWS</small>
+        <h3>毎朝のニュース</h3>
+        <p>毎朝取り込んだニュースのうち、運営が確認したものだけを掲載します。</p>
+        <ul>
+          <li>関連する社会問題・風刺作品と結び付けて表示</li>
+          <li>見出しは報道機関の記事へのリンク（本文は保存しない）</li>
+        </ul>
+      </article>
+      <article class="feature panel rise">
+        <small>CREATORS</small>
+        <h3>クリエイターと交流</h3>
+        <p>風刺作品をつくる人を見つけ、応援できます。</p>
+        <ul>
+          <li>クリエイターごとの作品数・フォロワー数・総いいね数</li>
+          <li>作品へのいいね・コメント、クリエイターのフォロー</li>
+          <li>作品やクリエイターのページから、訂正・削除を依頼できる</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sa-sec" id="howto">
+    <div class="eyebrow rise">How to join</div>
+    <h2 class="rise">参加のしかた</h2>
+    <p class="intro rise">見るだけならログインは不要です。参加の度合いに合わせて、3つの関わり方があります。</p>
+    <div class="roles">
+      <div class="role panel rise"><div class="role-num">01</div><h3>見る・探す</h3><div class="who">ログインなし</div><p>社会問題と作品の閲覧、検索・絞り込み、ランキングやトレンドの確認ができます。</p></div>
+      <div class="role panel rise"><div class="role-num">02</div><h3>反応する・投票する</h3><div class="who">一般ユーザー（無料登録）</div><p>メールアドレスで登録すると、いいね・コメント・フォローと、議論テーマへの投票ができます。</p></div>
+      <div class="role panel rise"><div class="role-num">03</div><h3>作品を発表する</h3><div class="who">クリエイター</div><p>マイページからクリエイター登録を申請し、運営の承認を受けると、作品を投稿できるようになります。</p></div>
+    </div>
+  </section>
+
+  <section class="sa-go" id="visit">
+    <div class="panel rise">
+      <div class="eyebrow">Visit</div>
+      <h2>風刺の広場へ</h2>
+      <p>社会のニュースを、少し違う角度から眺めてみてください。</p>
+      <div class="sa-actions">
+        <a class="pill primary" href="https://politicalist.tryoma0227.workers.dev/" target="_blank" rel="noopener">サイトを開く　↗</a>
+        <a class="pill" href="explorations.html#satire">Explorations に戻る</a>
+      </div>
+      <p class="note">外部サイト（politicalist.tryoma0227.workers.dev）が新しいタブで開きます。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <div class="footer-brand"><img class="logo-icon" src="images/logo-icon.png" alt=""><div><strong>ADREE</strong><div>Ideas into Value.</div></div></div>
+  <a href="index.html" class="to-top">BACK TO HOME ←</a>
+  <div>© 2026 ADREE. All rights reserved.</div>
+</footer>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = [...document.querySelectorAll('.rise')];
+
+  // スクロールで順に浮かび上がる
+  if (reduce || !('IntersectionObserver' in window)) items.forEach(el => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach((el, i) => {
+      // 同じ行に並ぶ要素は少しずつ遅らせる
+      const sib = [...el.parentElement.children].filter(c => c.classList.contains('rise'));
+      el.style.transitionDelay = `${Math.min(sib.indexOf(el), 5) * 0.08}s`;
+      io.observe(el);
+    });
+  }
+
+  // ページ内リンクはなめらかにスクロール
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    const el = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    history.pushState(null, '', a.getAttribute('href'));
+  });
+
+  // 夜空に舞う花びら
+  const petals = document.getElementById('nightPetals');
+  if (petals && !reduce) {
+    const count = window.innerWidth < 760 ? 14 : 26;
+    const r = (a, b) => Math.random() * (b - a) + a;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      const t = r(10, 20);
+      p.style.setProperty('--x', `${r(0, 100)}%`);
+      p.style.setProperty('--s', `${r(8, 15)}px`);
+      p.style.setProperty('--t', `${t}s`);
+      p.style.setProperty('--delay', `${-r(0, t)}s`);
+      p.style.setProperty('--drift', `${r(-120, 180)}px`);
+      p.innerHTML = '<i></i>';
+      petals.appendChild(p);
+    }
+  }
+})();
+</script>
+</body>
+</html>

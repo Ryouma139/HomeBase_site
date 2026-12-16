@@ -58,10 +58,10 @@
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = defs();
 
-    const g = grove.getBoundingClientRect();
+    // offset 系で測る（ズーム演出や表示前の transform に影響されないように）
     const boxes = fruits.map(f => {
-      const r = f.getBoundingClientRect();
-      return { l: r.left - g.left, r: r.right - g.left, t: r.top - g.top, b: r.bottom - g.top };
+      const l = f.offsetLeft, t = f.offsetTop;
+      return { l, r: l + f.offsetWidth, t, b: t + f.offsetHeight };
     });
 
     const cx = mobile ? 12 : W / 2;

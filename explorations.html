@@ -93,6 +93,13 @@
   .ex-visit{display:inline-flex;align-items:center;padding:13px 24px;border:1px solid #f4a9bf99;border-radius:999px;background:#f4a9bf1f;color:#fff;font-size:11px;letter-spacing:.14em;transition:background .3s,border-color .3s,box-shadow .3s}
   .ex-visit:hover{background:#f4a9bf40;border-color:var(--sakura);box-shadow:0 0 30px #f4a9bf55}
 
+  /* ---------- ズーム到着時の強調 ---------- */
+  .fruit.zoom-focus{animation:zoomFocus 2.4s cubic-bezier(.22,1,.36,1)}
+  @keyframes zoomFocus{
+    0%{border-color:#f4a9bf;box-shadow:inset 0 1px 0 #ffffff1f,0 24px 60px #00000066,0 0 140px #f4a9bf80}
+    100%{border-color:#f4a9bf3d;box-shadow:inset 0 1px 0 #ffffff14,0 24px 60px #00000066,0 0 60px #f4a9bf1a}
+  }
+
   /* ---------- CTA ---------- */
   .ex-cta{position:relative;z-index:1;padding:140px 0 120px;text-align:center}
   .ex-cta p{font-size:13px;color:#c9c6e2;margin:0 0 26px}
@@ -178,7 +185,7 @@
       </ul>
       <p class="ex-for"><b>FOR</b>ニュースを別の角度から楽しみたい人、社会の動きを考えるきっかけがほしい人、風刺作品を発表したいクリエイター</p>
       <div class="ex-actions">
-        <a class="ex-visit" href="https://politicalist.tryoma0227.workers.dev/" target="_blank" rel="noopener">VISIT SITE　↗</a>
+        <a class="ex-visit" href="satire.html">VIEW DETAILS　→</a>
       </div>
     </div>
   </article>
@@ -252,5 +259,63 @@
   <div>© 2026 ADREE. All rights reserved.</div>
 </footer>
 <script src="js/sakura-tree.js"></script>
+<script>
+/* リンクで紹介パネル（#satire など）に来たとき、そのパネルへカメラが寄っていくようにズームする */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const grove = document.getElementById('grove');
+  const svg = document.getElementById('tree');
+  const fruits = [...document.querySelectorAll('.fruit')];
+  const targetOf = hash => {
+    if (!hash || hash.length < 2) return null;
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    return el && el.classList.contains('fruit') ? el : null;
+  };
+
+  const zoomTo = el => {
+    // パネルを画面の中央付近に置く
+    const top = grove.offsetTop + el.offsetTop - Math.max(90, (window.innerHeight - el.offsetHeight) / 2);
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+
+    // パネルと枝を、出現待ちにせずすぐ表示する
+    el.style.transitionDelay = '0s';
+    el.classList.add('in');
+    const br = svg && svg.querySelector(`.branch[data-i="${fruits.indexOf(el)}"]`);
+    if (br) br.classList.add('in');
+    if (reduce) return;
+
+    // パネルの中心を起点に、遠景から寄っていく
+    grove.style.transformOrigin = `${el.offsetLeft + el.offsetWidth / 2}px ${el.offsetTop + el.offsetHeight / 2}px`;
+    grove.getAnimations().forEach(a => a.cancel());
+    grove.animate([
+      { transform: 'scale(.5)', opacity: .25 },
+      { transform: 'scale(1.03)', opacity: 1, offset: .75 },
+      { transform: 'scale(1)', opacity: 1 }
+    ], { duration: 1700, easing: 'cubic-bezier(.22,1,.36,1)' });
+
+    el.classList.remove('zoom-focus');
+    void el.offsetWidth; // アニメーションをやり直すため
+    el.classList.add('zoom-focus');
+    el.addEventListener('animationend', () => { el.classList.remove('zoom-focus'); el.style.transitionDelay = ''; }, { once: true });
+  };
+
+  // 別ページ（ホームなど）から #satire 付きで来たとき
+  const first = targetOf(location.hash);
+  if (first) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    requestAnimationFrame(() => zoomTo(first));
+  }
+
+  // ページ内の目次から移るとき
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    const el = a && targetOf(a.getAttribute('href'));
+    if (!el || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    history.pushState(null, '', a.getAttribute('href'));
+    zoomTo(el);
+  });
+})();
+</script>
 </body>
 </html>
