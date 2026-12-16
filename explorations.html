@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="images/logo-icon.png">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/sakura-transition.js"></script>
+<script src="js/zoom-nav.js"></script>
 <style>
   /* ---------- 夜桜：背景 ---------- */
   body.night{background:#0b0e2a;color:#eef0ff}
@@ -93,11 +94,26 @@
   .ex-visit{display:inline-flex;align-items:center;padding:13px 24px;border:1px solid #f4a9bf99;border-radius:999px;background:#f4a9bf1f;color:#fff;font-size:11px;letter-spacing:.14em;transition:background .3s,border-color .3s,box-shadow .3s}
   .ex-visit:hover{background:#f4a9bf40;border-color:var(--sakura);box-shadow:0 0 30px #f4a9bf55}
 
-  /* ---------- ズーム到着時の強調 ---------- */
+  /* ---------- 公開中（詳細ページあり）のパネル：枠を強調 ---------- */
+  @property --ring{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .fruit.is-live{border-color:#f4a9bf99;
+    background:linear-gradient(160deg,#f4a9bf24,#ffffff08 55%,#f4a9bf0f);
+    box-shadow:inset 0 1px 0 #ffffff26,0 0 0 1px #f4a9bf33,0 24px 60px #00000066,0 0 90px #f4a9bf47}
+  .fruit.is-live:hover,.fruit.is-live:target{border-color:#f4a9bf;box-shadow:inset 0 1px 0 #ffffff2e,0 0 0 1px #f4a9bf66,0 24px 60px #00000066,0 0 130px #f4a9bf70}
+  /* 枠の上を光がゆっくり一周する */
+  .fruit.is-live:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;
+    background:conic-gradient(from var(--ring),#f4a9bf00 0deg,#f4a9bf 40deg,#fff 60deg,#f4a9bf 80deg,#f4a9bf00 130deg,#f4a9bf00 180deg,#f4a9bf 220deg,#ffe9f0 240deg,#f4a9bf 260deg,#f4a9bf00 310deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+    animation:ringSpin 7s linear infinite}
+  @keyframes ringSpin{to{--ring:360deg}}
+  /* 右上の「公開中」リボン */
+  .fruit.is-live:after{content:"NOW LIVE";position:absolute;top:22px;right:24px;font:700 9px Arial,sans-serif;letter-spacing:.22em;color:#0b0e2a;background:var(--sakura);padding:5px 11px;border-radius:999px;box-shadow:0 0 18px #f4a9bf99}
+
+  /* ---------- ズーム到着時の強調（終わりは各パネル本来の枠に戻る） ---------- */
   .fruit.zoom-focus{animation:zoomFocus 2.4s cubic-bezier(.22,1,.36,1)}
   @keyframes zoomFocus{
-    0%{border-color:#f4a9bf;box-shadow:inset 0 1px 0 #ffffff1f,0 24px 60px #00000066,0 0 140px #f4a9bf80}
-    100%{border-color:#f4a9bf3d;box-shadow:inset 0 1px 0 #ffffff14,0 24px 60px #00000066,0 0 60px #f4a9bf1a}
+    0%{border-color:#f4a9bf;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #f4a9bf66,0 24px 60px #00000066,0 0 140px #f4a9bf80}
   }
 
   /* ---------- CTA ---------- */
@@ -118,6 +134,7 @@
     .fruit{opacity:1;transform:none;transition:none}
     .limb,.twig{stroke-dashoffset:0;transition:none}
     .bloom{transform:none;transition:none}.halo{opacity:1;transition:none}
+    .fruit.is-live:before{animation:none}
   }
 </style>
 </head>
@@ -132,7 +149,7 @@
   </div>
 </header>
 
-<main class="wrap grove" id="grove">
+<main class="wrap grove" id="grove" data-zoom-stage>
   <svg class="tree" id="tree" aria-hidden="true"></svg>
   <section class="ex-hero">
     <div class="eyebrow">03 — Projects</div>
@@ -166,7 +183,7 @@
     </div>
   </article>
 
-  <article class="ex-item fruit" id="satire">
+  <article class="ex-item fruit is-live" id="satire">
     <div class="ex-meta">
       <div class="ex-num">02</div>
       <small>MEDIA / SATIRE</small>
@@ -185,7 +202,7 @@
       </ul>
       <p class="ex-for"><b>FOR</b>ニュースを別の角度から楽しみたい人、社会の動きを考えるきっかけがほしい人、風刺作品を発表したいクリエイター</p>
       <div class="ex-actions">
-        <a class="ex-visit" href="satire.html">VIEW DETAILS　→</a>
+        <a class="ex-visit" href="satire.html" data-zoom>VIEW DETAILS　→</a>
       </div>
     </div>
   </article>
@@ -272,7 +289,10 @@
     return el && el.classList.contains('fruit') ? el : null;
   };
 
-  const zoomTo = el => {
+  const centerOf = el => `${el.offsetLeft + el.offsetWidth / 2}px ${el.offsetTop + el.offsetHeight / 2}px`;
+
+  // dir：'in' = 遠景から寄っていく（ホーム・目次から）、'out' = パネルの中から引いてくる（詳細ページから戻ったとき）
+  const zoomTo = (el, dir = 'in') => {
     // パネルを画面の中央付近に置く
     const top = grove.offsetTop + el.offsetTop - Math.max(90, (window.innerHeight - el.offsetHeight) / 2);
     window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
@@ -282,29 +302,37 @@
     el.classList.add('in');
     const br = svg && svg.querySelector(`.branch[data-i="${fruits.indexOf(el)}"]`);
     if (br) br.classList.add('in');
-    if (reduce) return;
 
-    // パネルの中心を起点に、遠景から寄っていく
-    grove.style.transformOrigin = `${el.offsetLeft + el.offsetWidth / 2}px ${el.offsetTop + el.offsetHeight / 2}px`;
-    grove.getAnimations().forEach(a => a.cancel());
-    grove.animate([
-      { transform: 'scale(.5)', opacity: .25 },
-      { transform: 'scale(1.03)', opacity: 1, offset: .75 },
-      { transform: 'scale(1)', opacity: 1 }
-    ], { duration: 1700, easing: 'cubic-bezier(.22,1,.36,1)' });
+    ZoomNav.arrive(centerOf(el), dir);
+    if (reduce) return;
 
     el.classList.remove('zoom-focus');
     void el.offsetWidth; // アニメーションをやり直すため
     el.classList.add('zoom-focus');
-    el.addEventListener('animationend', () => { el.classList.remove('zoom-focus'); el.style.transitionDelay = ''; }, { once: true });
+    el.addEventListener('animationend', e => {
+      if (e.animationName !== 'zoomFocus') return;
+      el.classList.remove('zoom-focus');
+      el.style.transitionDelay = '';
+    });
   };
 
-  // 別ページ（ホームなど）から #satire 付きで来たとき
+  // 別ページ（ホーム・詳細ページ）から #satire 付きで来たとき
   const first = targetOf(location.hash);
   if (first) {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    requestAnimationFrame(() => zoomTo(first));
+    requestAnimationFrame(() => zoomTo(first, ZoomNav.arrival || 'in'));
+  } else {
+    ZoomNav.arrive('50% 50%', ZoomNav.arrival);
   }
+
+  // パネルの「VIEW DETAILS」：パネルへ飛び込むようにズームして詳細ページへ
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-zoom]');
+    const el = a && a.closest('.fruit');
+    if (!el || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    ZoomNav.leave(centerOf(el), 'in', a.href);
+  });
 
   // ページ内の目次から移るとき
   document.addEventListener('click', e => {

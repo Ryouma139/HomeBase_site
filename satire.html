@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="images/logo-icon.png">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/sakura-transition.js"></script>
+<script src="js/zoom-nav.js"></script>
 <style>
   /* ---------- 夜桜：背景（explorations.html と同じ） ---------- */
   body.night{background:#0b0e2a;color:#eef0ff}
@@ -132,11 +133,11 @@
 <header class="header">
   <div class="wrap topbar">
     <a class="logo" href="index.html"><img class="logo-icon" src="images/logo-icon.png" alt=""><span>ADREE<small>IDEAS INTO VALUE</small></span></a>
-    <a class="back-link" href="explorations.html#satire">← BACK TO EXPLORATIONS</a>
+    <a class="back-link" href="explorations.html#satire" data-zoom>← BACK TO EXPLORATIONS</a>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" data-zoom-stage>
   <section class="sa-hero">
     <div class="eyebrow rise">02 — Explorations / Media</div>
     <span class="sa-status rise">LIVE</span>
@@ -250,7 +251,7 @@
       <p>社会のニュースを、少し違う角度から眺めてみてください。</p>
       <div class="sa-actions">
         <a class="pill primary" href="https://politicalist.tryoma0227.workers.dev/" target="_blank" rel="noopener">サイトを開く　↗</a>
-        <a class="pill" href="explorations.html#satire">Explorations に戻る</a>
+        <a class="pill" href="explorations.html#satire" data-zoom>Explorations に戻る</a>
       </div>
       <p class="note">外部サイト（politicalist.tryoma0227.workers.dev）が新しいタブで開きます。</p>
     </div>
@@ -267,6 +268,20 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = [...document.querySelectorAll('.rise')];
+  const main = document.querySelector('[data-zoom-stage]');
+  // 今見えている画面の中央（main の中での位置）をズームの起点にする
+  const viewCenter = () => `${main.offsetWidth / 2}px ${window.scrollY + window.innerHeight / 2 - main.offsetTop}px`;
+
+  // Explorations の「VIEW DETAILS」から来たとき：パネルの奥から、このページが手前に出てくる
+  ZoomNav.arrive(viewCenter(), ZoomNav.arrival);
+
+  // Explorations へ戻るとき：このページが奥へ遠ざかり、Explorations ではパネルの中から引いてくる
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-zoom]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    ZoomNav.leave(viewCenter(), 'out', a.href);
+  });
 
   // スクロールで順に浮かび上がる
   if (reduce || !('IntersectionObserver' in window)) items.forEach(el => el.classList.add('in'));

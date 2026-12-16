@@ -70,7 +70,7 @@
   document.addEventListener('click', e => {
     if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest && e.target.closest('a');
-    if (!a || !isInternalPage(a)) return;
+    if (!a || a.hasAttribute('data-zoom') || !isInternalPage(a)) return; // data-zoom は zoom-nav.js が受け持つ
     e.preventDefault();
     if (leaving) return;
     const r = a.getBoundingClientRect();
